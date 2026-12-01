@@ -1,43 +1,15 @@
 {
   "framework": null,
   "outputDirectory": "dist",
-  "redirects": [
-    {
-      "source": "/checkout.html",
-      "destination": "/checkout",
-      "permanent": true
-    },
-    {
-      "source": "/admin.html",
-      "destination": "/admin",
-      "permanent": true
-    },
-    {
-      "source": "/order.html",
-      "destination": "/order",
-      "permanent": true
-    }
-  ],
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/checkout",
-      "destination": "/index.html"
+      "source": "/admin/orders/:id",
+      "destination": "/admin/orders"
     },
     {
-      "source": "/admin",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/order",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/order/:path*",
-      "destination": "/index.html"
+      "source": "/order/:id",
+      "destination": "/order"
     }
   ]
 }
