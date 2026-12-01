@@ -8,7 +8,7 @@ const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon',
-  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
 }
 
 export const server = http.createServer((req, res) => {
@@ -19,6 +19,9 @@ export const server = http.createServer((req, res) => {
   let pathname
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname) }
   catch { res.writeHead(400).end(); return }
+  const legacy = {'/admin.html':'/admin','/checkout.html':'/checkout','/order.html':'/order'}[pathname]
+  if (legacy) { res.writeHead(308, { Location: legacy, 'Cache-Control': 'no-store' }).end(); return }
+  if (/^\/(admin|checkout|order)(\/|$)/.test(pathname)) pathname = '/index.html'
   if (pathname.split('/').some(part => part.startsWith('.') || part === '..')) {
     res.writeHead(404).end(); return
   }
