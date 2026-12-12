@@ -5,7 +5,7 @@ export default async function handler(req,res){
  if(!raw)return fail(503,'Live backend is not configured. Set TL_BACKEND_URL in Vercel.');
  let base;try{base=new URL(raw);if(base.protocol!=='https:'||base.username||base.password||base.pathname!=='/'||base.search||base.hash)throw Error()}catch{return fail(503,'Invalid backend configuration')}
  const incoming=new URL(req.url,'https://preview.invalid'),path=incoming.pathname.replace(/\/$/,'');
- if(!/^\/api\/commerce\/(?:track|hotmart\/webhook|admin\/(?:login|logout|session|live))$/.test(path))return fail(404,'Not found');
+ if(!/^\/api\/commerce\/(?:config|track|hotmart\/webhook|admin\/(?:login|logout|session|live|orders))$/.test(path))return fail(404,'Not found');
  const method=req.method,webhook=path.endsWith('/hotmart/webhook');
  if(!['GET','POST'].includes(method))return fail(405,'Method not allowed');
  if(!webhook&&method==='POST'){
